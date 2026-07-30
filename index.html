@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Du-Van Developers (Pty) Ltd — Building the Nation</title>
+<meta name="description" content="Du-Van Developers (Pty) Ltd is an independent construction company based in Matsapha, Kingdom of Eswatini, offering building, civil-engineering, project-management and structural-steel services.">
+<meta name="theme-color" content="#16181B">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     LOGO SYSTEM — vector rebuild of the Du-Van mark.
+     Ring + wordmark per Du-Van Digital Brand System v1.0 §02–03.
+     Colour is driven by --logo-ring / --logo-word custom properties.
+     ============================================================ -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <symbol id="dv-lockup" viewBox="0 0 1000 640">
+      <ellipse cx="500" cy="320" rx="470" ry="290" fill="none"
+               stroke="var(--logo-ring, #D8352A)" stroke-width="52"/>
+      <g transform="translate(120.4 388.3) scale(1.125)" fill="var(--logo-word, #16181B)">
+        <path d="M90.2 -60.2L90.2 -60.2Q90.2 -42.6 81.5 -33.8Q72.8 -25 59.2 -25L59.2 -25Q56.6 -25 53.3 -25.3Q50 -25.6 47.8 -26L47.8 -26L47.8 -95.6Q50.8 -96 53.7 -96.2Q56.6 -96.4 59.4 -96.4L59.4 -96.4Q68.8 -96.4 75.7 -92.3Q82.6 -88.2 86.4 -80.2Q90.2 -72.2 90.2 -60.2M126.2 -60.8L126.2 -60.8Q126.2 -82.6 117.5 -96.7Q108.8 -110.8 93.3 -117.7Q77.8 -124.6 57 -124.6L57 -124.6Q49.4 -124.6 39.8 -123.7Q30.2 -122.8 21.6 -120L21.6 -120Q17.8 -118.6 15.4 -116.3Q13 -114 13 -109.8L13 -109.8L13 -16.4Q13 -6 24 -1.8L24 -1.8Q32 1.2 42.1 2.2Q52.2 3.2 59 3.2L59 3.2Q79.2 3.2 94.3 -3.9Q109.4 -11 117.8 -25.2Q126.2 -39.4 126.2 -60.8M143.6 -38.6L143.6 -38.6L143.6 -51.8L177.6 -51.8L177.6 -38.6Q177.6 -30.6 181.7 -27Q185.8 -23.4 193.2 -23.4L193.2 -23.4Q197.8 -23.4 200.8 -24.2Q203.8 -25 205.2 -25.8L205.2 -25.8L205.2 -51.8L239.2 -51.8L239.2 -20.8Q239.2 -15.8 237.1 -12.1Q235 -8.4 230.8 -5.8L230.8 -5.8Q223.8 -1.4 214.1 0.9Q204.4 3.2 193 3.2L193 3.2Q178.6 3.2 167.4 -1.1Q156.2 -5.4 149.9 -14.6Q143.6 -23.8 143.6 -38.6M239.2 -82.6L239.2 -43.2L205.2 -43.2L205.2 -96.8Q207.4 -97.4 211.5 -98Q215.6 -98.6 220.4 -98.6L220.4 -98.6Q230.4 -98.6 234.8 -95.3Q239.2 -92 239.2 -82.6L239.2 -82.6M177.6 -82.6L177.6 -43.2L143.6 -43.2L143.6 -96.8Q145.8 -97.4 149.9 -98Q154 -98.6 158.8 -98.6L158.8 -98.6Q168.8 -98.6 173.2 -95.3Q177.6 -92 177.6 -82.6L177.6 -82.6M302.2 -37.2L302.2 -37.2L259.4 -37.2Q258 -39.4 256.8 -43Q255.6 -46.6 255.6 -50.6L255.6 -50.6Q255.6 -58 259 -61.3Q262.4 -64.6 267.8 -64.6L267.8 -64.6L310.6 -64.6Q311.8 -62.6 313.1 -58.9Q314.4 -55.2 314.4 -51.2L314.4 -51.2Q314.4 -43.8 311 -40.5Q307.6 -37.2 302.2 -37.2M406 -4L406 -4Q403.2 -1.6 397.3 0.2Q391.4 2 384.4 2L384.4 2Q376.2 2 370.1 -0.5Q364 -3 361.8 -7.4L361.8 -7.4Q359 -13 355.2 -22.2Q351.4 -31.4 347 -43Q342.6 -54.6 338.2 -67Q333.8 -79.4 330.1 -91.7Q326.4 -104 323.8 -114.4L323.8 -114.4Q326.6 -117.2 331.9 -119.5Q337.2 -121.8 343.2 -121.8L343.2 -121.8Q350.6 -121.8 355.3 -118.6Q360 -115.4 362.2 -107.2L362.2 -107.2Q367.6 -87.6 373.1 -69.7Q378.6 -51.8 384.6 -32.4L384.6 -32.4L385.8 -32.4Q389.4 -44.8 393.1 -59Q396.8 -73.2 400.6 -88.1Q404.4 -103 407.8 -117.6L407.8 -117.6Q411.4 -119.4 415.6 -120.6Q419.8 -121.8 424.8 -121.8L424.8 -121.8Q432.2 -121.8 437.4 -118.5Q442.6 -115.2 442.6 -107.6L442.6 -107.6Q442.6 -103.4 440.6 -95Q438.6 -86.6 435.2 -75.9Q431.8 -65.2 427.7 -53.9Q423.6 -42.6 419.5 -32.4Q415.4 -22.2 411.8 -14.6Q408.2 -7 406 -4M499.2 -21.6L499.2 -21.6Q502.6 -21.6 506.7 -22.3Q510.8 -23 512.8 -24.2L512.8 -24.2L512.8 -40.2L498.4 -39Q492.8 -38.6 489.2 -36.6Q485.6 -34.6 485.6 -30.6L485.6 -30.6Q485.6 -26.6 488.7 -24.1Q491.8 -21.6 499.2 -21.6M497.6 -100.2L497.6 -100.2Q519.4 -100.2 532.5 -91.3Q545.6 -82.4 545.6 -63.6L545.6 -63.6L545.6 -18.8Q545.6 -13.6 542.7 -10.3Q539.8 -7 535.8 -4.6L535.8 -4.6Q529.4 -0.8 520.2 1.2Q511 3.2 499.2 3.2L499.2 3.2Q478.2 3.2 465.5 -4.9Q452.8 -13 452.8 -29.4L452.8 -29.4Q452.8 -43.2 461.1 -50.6Q469.4 -58 486.4 -59.8L486.4 -59.8L512.6 -62.6L512.6 -64Q512.6 -69.8 507.5 -72.3Q502.4 -74.8 492.8 -74.8L492.8 -74.8Q485.4 -74.8 478.1 -73.2Q470.8 -71.6 465 -69.2L465 -69.2Q462.4 -71 460.6 -74.7Q458.8 -78.4 458.8 -82.4L458.8 -82.4Q458.8 -92 469 -96L469 -96Q474.8 -98.2 482.7 -99.2Q490.6 -100.2 497.6 -100.2M662 -62.6L662 -62.6L662 -44.2L628 -44.2L628 -61.6Q628 -67.8 624.3 -70.7Q620.6 -73.6 614.6 -73.6L614.6 -73.6Q610.6 -73.6 607.1 -72.6Q603.6 -71.6 600.4 -70L600.4 -70L600.4 -44.2L566.4 -44.2L566.4 -74.6Q566.4 -80 568.7 -83.4Q571 -86.8 575 -89.6L575 -89.6Q581.8 -94.4 592.2 -97.3Q602.6 -100.2 615 -100.2L615 -100.2Q637.6 -100.2 649.8 -90.3Q662 -80.4 662 -62.6M566.4 -14.4L566.4 -52.8L600.4 -52.8L600.4 -0.2Q598.2 0.4 594.1 1Q590 1.6 585.2 1.6L585.2 1.6Q575.4 1.6 570.9 -1.8Q566.4 -5.2 566.4 -14.4L566.4 -14.4M628 -14.4L628 -52.8L662 -52.8L662 -0.2Q659.8 0.4 655.7 1Q651.6 1.6 646.8 1.6L646.8 1.6Q637 1.6 632.5 -1.8Q628 -5.2 628 -14.4L628 -14.4"/>
+      </g>
+    </symbol>
+    <symbol id="dv-monogram" viewBox="0 0 720 640">
+      <ellipse cx="360" cy="320" rx="330" ry="290" fill="none"
+               stroke="var(--logo-ring, #D8352A)" stroke-width="52"/>
+      <g transform="translate(121.9 427.6) scale(1.774)" fill="var(--logo-word, #16181B)">
+        <path d="M90.2 -60.2L90.2 -60.2Q90.2 -42.6 81.5 -33.8Q72.8 -25 59.2 -25L59.2 -25Q56.6 -25 53.3 -25.3Q50 -25.6 47.8 -26L47.8 -26L47.8 -95.6Q50.8 -96 53.7 -96.2Q56.6 -96.4 59.4 -96.4L59.4 -96.4Q68.8 -96.4 75.7 -92.3Q82.6 -88.2 86.4 -80.2Q90.2 -72.2 90.2 -60.2M126.2 -60.8L126.2 -60.8Q126.2 -82.6 117.5 -96.7Q108.8 -110.8 93.3 -117.7Q77.8 -124.6 57 -124.6L57 -124.6Q49.4 -124.6 39.8 -123.7Q30.2 -122.8 21.6 -120L21.6 -120Q17.8 -118.6 15.4 -116.3Q13 -114 13 -109.8L13 -109.8L13 -16.4Q13 -6 24 -1.8L24 -1.8Q32 1.2 42.1 2.2Q52.2 3.2 59 3.2L59 3.2Q79.2 3.2 94.3 -3.9Q109.4 -11 117.8 -25.2Q126.2 -39.4 126.2 -60.8M218.8 -4L218.8 -4Q216 -1.6 210.1 0.2Q204.2 2 197.2 2L197.2 2Q189 2 182.9 -0.5Q176.8 -3 174.6 -7.4L174.6 -7.4Q171.8 -13 168 -22.2Q164.2 -31.4 159.8 -43Q155.4 -54.6 151 -67Q146.6 -79.4 142.9 -91.7Q139.2 -104 136.6 -114.4L136.6 -114.4Q139.4 -117.2 144.7 -119.5Q150 -121.8 156 -121.8L156 -121.8Q163.4 -121.8 168.1 -118.6Q172.8 -115.4 175 -107.2L175 -107.2Q180.4 -87.6 185.9 -69.7Q191.4 -51.8 197.4 -32.4L197.4 -32.4L198.6 -32.4Q202.2 -44.8 205.9 -59Q209.6 -73.2 213.4 -88.1Q217.2 -103 220.6 -117.6L220.6 -117.6Q224.2 -119.4 228.4 -120.6Q232.6 -121.8 237.6 -121.8L237.6 -121.8Q245 -121.8 250.2 -118.5Q255.4 -115.2 255.4 -107.6L255.4 -107.6Q255.4 -103.4 253.4 -95Q251.4 -86.6 248 -75.9Q244.6 -65.2 240.5 -53.9Q236.4 -42.6 232.3 -32.4Q228.2 -22.2 224.6 -14.6Q221 -7 218.8 -4"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============================ LOADER ============================ -->
+<div id="loader">
+  <div class="loader-brand">
+    <svg class="dv-logo dv-logo--dark" viewBox="0 0 1000 640" role="img" aria-label="Du-Van Developers"><use href="#dv-lockup"></use></svg>
+    <span class="loader-tag">Building the Nation</span>
+  </div>
+  <div class="loader-track"><div id="loader-bar"></div></div>
+  <div class="loader-meta">
+    <span>Du-Van Developers (Pty) Ltd</span>
+    <span id="loader-percent">0%</span>
+  </div>
+</div>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" id="site-header">
+  <a class="header-logo" href="#top" aria-label="Du-Van Developers — home">
+    <svg class="dv-logo header-logo__full" viewBox="0 0 1000 640" aria-hidden="true"><use href="#dv-lockup"></use></svg>
+    <svg class="dv-logo header-logo__mono" viewBox="0 0 720 640" aria-hidden="true"><use href="#dv-monogram"></use></svg>
+  </a>
+
+  <nav class="site-nav" id="site-nav" aria-label="Primary">
+    <a href="#company">Company</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#associated">Associated</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-primary nav-cta" href="#contact">Request a quote</a>
+  </nav>
+
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero-standalone" id="top">
+  <!-- Full-bleed background layer. Sits BEHIND all hero content and
+       animations; purely decorative. Swap img/hero-bg.jpg to change it. -->
+  <div class="hero-bg" aria-hidden="true">
+    <img src="img/hero-bg.jpg" alt="" fetchpriority="high" decoding="async">
+    <div class="hero-bg__scrim"></div>
+  </div>
+
+  <div class="hero-inner">
+    <p class="section-label hero-label">Du-Van Developers (Pty) Ltd &middot; Matsapha &middot; Eswatini</p>
+    <h1 class="hero-heading">
+      <span class="hero-word"><span>Building</span></span>
+      <span class="hero-word"><span>the</span></span>
+      <span class="hero-word"><span>Nation</span></span>
+    </h1>
+    <p class="hero-tagline">Construction &middot; Property Development &middot; Civil Engineering</p>
+  </div>
+  <div class="scroll-indicator" aria-hidden="true">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+  </div>
+</section>
+
+<!-- ============================ CANVAS ============================ -->
+<div class="canvas-wrap" id="canvas-wrap" aria-hidden="true">
+  <div class="canvas-clip" id="canvas-clip">
+    <canvas id="canvas"></canvas>
+    <div class="canvas-scrim"></div>
+  </div>
+</div>
+<div id="dark-overlay" aria-hidden="true"></div>
+
+<!-- ============================ MARQUEES ============================ -->
+<div class="marquee-wrap" id="marquee-1" data-scroll-speed="-28" data-enter="16" data-leave="38" aria-hidden="true">
+  <div class="marquee-text">Building &middot; Civil engineering &middot; Structural steel &middot; Building &middot; Civil engineering &middot; Structural steel &middot;</div>
+</div>
+<div class="marquee-wrap marquee-wrap--low" id="marquee-2" data-scroll-speed="-22" data-enter="84" data-leave="99" aria-hidden="true">
+  <div class="marquee-text">Building the Nation &middot; Building the Nation &middot; Building the Nation &middot;</div>
+</div>
+
+<!-- ============================================================
+     SCROLL NARRATIVE
+     #scroll-stage is a fixed viewport-sized layer that holds the
+     copy; #scroll-container below is the scroll runway that drives
+     frame playback and section timing.
+     ============================================================ -->
+<div id="scroll-stage">
+
+  <section class="scroll-section section-content align-left" id="company"
+           data-enter="5" data-leave="18" data-animation="slide-left">
+    <div class="section-inner">
+      <span class="section-label">001 / The company</span>
+      <h2 class="section-heading">An independent construction company.</h2>
+      <p class="section-body">Du-Van Developers offers development services across the building industry, and has recently expanded into civil-engineering construction. We act as a primary contractor on general infrastructure, commercial, residential and industrial facilities.</p>
+      <p class="section-note">Head office &mdash; Matsapha, Kingdom of Eswatini.</p>
+    </div>
+  </section>
+
+  <section class="scroll-section section-content align-right"
+           data-enter="21" data-leave="34" data-animation="slide-right">
+    <div class="section-inner">
+      <span class="section-label">002 / Scope</span>
+      <h2 class="section-heading">From estimation through to delivery.</h2>
+      <p class="section-body">Project cost estimation, construction-methodology development, project start-up, management and delivery, and structural-steel works and fabrication &mdash; carried in house.</p>
+      <p class="section-note">Clients: private individuals &middot; private companies &middot; national government &middot; NGOs, from local to international scale.</p>
+    </div>
+  </section>
+
+  <section class="scroll-section section-content align-left" id="services"
+           data-enter="38" data-leave="52" data-animation="clip-reveal">
+    <div class="section-inner">
+      <span class="section-label">003 / Services</span>
+      <h2 class="section-heading">What we contract.</h2>
+      <ol class="rule-list">
+        <li><span class="rule-num">01</span><span class="rule-body"><strong>Public &amp; private sector building</strong><em>Residential, commercial and public-sector projects &mdash; institutional buildings, clinics, hospitals, office blocks, blocks of flats, housing and shopping centres. E300,000 to E200,000,000.</em></span></li>
+        <li><span class="rule-num">02</span><span class="rule-body"><strong>Civil engineering</strong><em>Main-contractor services for road construction, water-retaining structures, reticulation supply networks and sewage disposal facilities. From E50,000 upwards.</em></span></li>
+        <li><span class="rule-num">03</span><span class="rule-body"><strong>Project management</strong><em>Appraisal of development proposals for cost and completion, then management of consultants, sub-contractors and suppliers.</em></span></li>
+        <li><span class="rule-num">04</span><span class="rule-body"><strong>Structural steel fabrication</strong><em>Steel framing, roof structures and general fabrication, carried out at the head-office boiler workshop.</em></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="scroll-section section-content align-right"
+           data-enter="55" data-leave="67" data-animation="fade-up">
+    <div class="section-inner">
+      <span class="section-label">004 / Services</span>
+      <h2 class="section-heading">And in our own workshops.</h2>
+      <ol class="rule-list" start="5">
+        <li><span class="rule-num">05</span><span class="rule-body"><strong>Carpentry &amp; joinery</strong><em>In-house woodworking shop producing timber doors, frames, timber windows and joinery accessories.</em></span></li>
+        <li><span class="rule-num">06</span><span class="rule-body"><strong>Design &amp; build</strong><em>Turnkey design-and-construct packages that compress the project life cycle.</em></span></li>
+        <li><span class="rule-num">07</span><span class="rule-body"><strong>Housing development</strong><em>All forms of township housing development, from infrastructure through to construction of the housing itself.</em></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="scroll-section section-stats"
+           data-enter="70" data-leave="82" data-animation="stagger-up">
+    <div class="stats-head">
+      <span class="section-label">005 / The record</span>
+      <h2 class="section-heading">Stated plainly.</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat">
+        <!-- data-value is written at runtime from the completed register -->
+        <span class="stat-number" data-count-source="#completed-projects" data-decimals="0">0</span>
+        <span class="stat-label">Completed projects listed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" data-value="7" data-decimals="0">0</span>
+        <span class="stat-label">Service disciplines</span>
+      </div>
+      <div class="stat">
+        <span class="stat-prefix">E</span>
+        <span class="stat-number" data-value="200" data-decimals="0">0</span>
+        <span class="stat-suffix">M</span>
+        <span class="stat-label">Upper project value</span>
+      </div>
+    </div>
+    <p class="stats-note">Project values range from E300,000 to E200,000,000. Civil-engineering contracts from E50,000 upwards. The completed list is published as a sample of work to date, not a complete record.</p>
+  </section>
+
+  <section class="scroll-section section-content align-left"
+           data-enter="84" data-leave="92" data-animation="rotate-in">
+    <div class="section-inner">
+      <span class="section-label">006 / Projects</span>
+      <h2 class="section-heading">The completed register.</h2>
+      <p class="section-body">Campuses and national institutions, banks and offices, malls and housing &mdash; alongside reservoirs, sewerage works and a bridge.</p>
+      <a class="btn btn-text" href="#projects">View the project register <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <section class="scroll-section section-content align-right"
+           data-enter="94" data-leave="100" data-animation="scale-up" data-persist="true">
+    <div class="section-inner">
+      <span class="section-label">007 / Contact</span>
+      <h2 class="section-heading">Tell us what needs building.</h2>
+      <p class="section-body">Head office, Matsapha. Speak to us about estimation, main-contractor work or a turnkey package.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary cta-button" href="#contact">Request a quote</a>
+        <a class="btn btn-secondary cta-button" href="tel:+26825185053">+268 2518 5053</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /#scroll-stage -->
+
+<div id="scroll-container" aria-hidden="true"></div>
+
+<!-- ============================================================
+     TAIL — standard document flow, above the fixed canvas.
+     ============================================================ -->
+<main class="page-tail" id="page-tail">
+
+  <!-- ---------- PROJECT REGISTER ---------- -->
+  <section class="band band--concrete" id="projects">
+    <div class="container">
+      <header class="band-head reveal">
+        <span class="section-label">Project register</span>
+        <h2 class="band-heading">The work, listed.</h2>
+        <p class="band-lede">Project names as published by Du-Van Developers. The completed list is a sample of work to date, not a complete record.</p>
+      </header>
+
+      <div class="register">
+        <div class="register-col reveal">
+          <h3 class="register-title">Completed <span class="register-count" data-project-count>&mdash;</span></h3>
+          <ol class="project-list" id="completed-projects">
+            <li><span class="pl-num">01</span><span class="pl-name">IDM &amp; SIMPA Campus</span></li>
+            <li><span class="pl-num">02</span><span class="pl-name">National Archives, Lobamba</span></li>
+            <li><span class="pl-num">03</span><span class="pl-name">State Banquet Hall, Lozitha</span></li>
+            <li><span class="pl-num">04</span><span class="pl-name">Royal Insurance Co. &mdash; Parking &amp; Offices</span></li>
+            <li><span class="pl-num">05</span><span class="pl-name">Matsapha Factory Shell</span></li>
+            <li><span class="pl-num">06</span><span class="pl-name">Interministerial Offices</span></li>
+            <li><span class="pl-num">07</span><span class="pl-name">Army Barracks, Lobamba</span></li>
+            <li><span class="pl-num">08</span><span class="pl-name">Guest Houses</span></li>
+            <li><span class="pl-num">09</span><span class="pl-name">Ngwane Reservoir</span></li>
+            <li><span class="pl-num">10</span><span class="pl-name">Standard Bank, Manzini</span></li>
+            <li><span class="pl-num">11</span><span class="pl-name">Defence Ministry</span></li>
+            <li><span class="pl-num">12</span><span class="pl-name">CRC Offices</span></li>
+            <li><span class="pl-num">13</span><span class="pl-name">Umkhiwa House</span></li>
+            <li><span class="pl-num">14</span><span class="pl-name">Riverstone Mall</span></li>
+            <li><span class="pl-num">15</span><span class="pl-name">Siteki Sewerage Treatment Works</span></li>
+            <li><span class="pl-num">16</span><span class="pl-name">Hlatikulu Sewerage Ponds &amp; Reticulation</span></li>
+            <li><span class="pl-num">17</span><span class="pl-name">Mafacula Ridge Reservoir</span></li>
+            <li><span class="pl-num">18</span><span class="pl-name">Somhlolo National Stadium</span></li>
+            <li><span class="pl-num">19</span><span class="pl-name">Komati Bridge &mdash; Malibeni</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- DOCUMENTED WORK ---------- -->
+  <section class="band band--surface" id="work">
+    <div class="container">
+      <header class="band-head reveal">
+        <span class="section-label">Imagery</span>
+        <h2 class="band-heading">Documented work.</h2>
+        <p class="band-lede">Project photography from the Du-Van Developers archive. Individual captions are pending confirmation, so no photograph here is attributed to a named project.</p>
+      </header>
+    </div>
+
+    <div class="work-feature reveal">
+      <figure class="work-feature__item">
+        <img src="img/feature-01.jpg" alt="Multi-storey commercial building constructed by Du-Van Developers" loading="lazy" decoding="async" width="576" height="384">
+      </figure>
+      <figure class="work-feature__item">
+        <img src="img/feature-02.jpg" alt="Large modern commercial development constructed by Du-Van Developers" loading="lazy" decoding="async" width="547" height="365">
+      </figure>
+    </div>
+
+    <div class="work-grid reveal">
+      <figure><img src="img/work-01.jpg" alt="Reinforced concrete structure under construction" loading="lazy" decoding="async" width="890" height="235"></figure>
+      <figure><img src="img/work-02.jpg" alt="Completed brick institutional building" loading="lazy" decoding="async" width="870" height="230"></figure>
+      <figure><img src="img/work-03.jpg" alt="Mobile crane working alongside a rising wall" loading="lazy" decoding="async" width="870" height="230"></figure>
+      <figure><img src="img/work-04.jpg" alt="Structural steel frame erected on site" loading="lazy" decoding="async" width="870" height="230"></figure>
+      <figure><img src="img/work-05.jpg" alt="Completed low-rise public building" loading="lazy" decoding="async" width="870" height="230"></figure>
+      <figure><img src="img/work-06.jpg" alt="Aerial view of a completed campus" loading="lazy" decoding="async" width="870" height="230"></figure>
+      <figure><img src="img/work-07.jpg" alt="Aerial view of a completed multi-storey office building" loading="lazy" decoding="async" width="870" height="230"></figure>
+      <figure><img src="img/work-08.jpg" alt="Glazed facade of a completed office building" loading="lazy" decoding="async" width="870" height="230"></figure>
+      <figure><img src="img/work-09.jpg" alt="Completed multi-storey building exterior" loading="lazy" decoding="async" width="870" height="230"></figure>
+      <figure><img src="img/work-10.jpg" alt="Earthworks and pipe laying on a civil-engineering site" loading="lazy" decoding="async" width="870" height="230"></figure>
+      <figure><img src="img/work-11.jpg" alt="Steel framing under erection" loading="lazy" decoding="async" width="870" height="230"></figure>
+      <figure><img src="img/work-12.jpg" alt="Concrete structure with tower crane in place" loading="lazy" decoding="async" width="870" height="230"></figure>
+      <figure><img src="img/work-13.jpg" alt="Du-Van Developers head office building" loading="lazy" decoding="async" width="870" height="230"></figure>
+    </div>
+  </section>
+
+  <!-- ---------- ASSOCIATED COMPANIES ---------- -->
+  <section class="band band--concrete" id="associated">
+    <div class="container">
+      <header class="band-head reveal">
+        <span class="section-label">Associated companies</span>
+        <h2 class="band-heading">One group, four suppliers.</h2>
+      </header>
+      <div class="assoc-grid">
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 9l9-5 9 5v11H3z"/><path d="M9 20v-6h6v6"/></svg>
+          </span>
+          <h3>BuildTech</h3>
+          <p>Suppliers of building materials &mdash; roofing, flooring, finishing, general and specialist materials.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 4h18v6H3zM3 14h18v6H3z"/><path d="M9 4v6M15 14v6"/></svg>
+          </span>
+          <h3>Brickcon</h3>
+          <p>Masonry products &mdash; blocks, precast concrete elements and paving.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M2 17h13v-5H2zM15 12h3l3 3v2h-6z"/><circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg>
+          </span>
+          <h3>Unison Concrete</h3>
+          <p>Ready-mix concrete supplied direct to site.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+          </span>
+          <h3>Mega Electrical</h3>
+          <p>The electrical-contracting arm, handling installation works.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- CONTACT ---------- -->
+  <section class="band band--ink" id="contact">
+    <div class="container">
+      <div class="contact-layout">
+
+        <div class="contact-details reveal">
+          <span class="section-label">Contact</span>
+          <h2 class="band-heading">Matsapha, Eswatini.</h2>
+
+          <dl class="detail-list">
+            <div>
+              <dt>Postal</dt>
+              <dd>P.O. Box 1414<br>Matsapha, M202<br>Kingdom of Eswatini</dd>
+            </div>
+            <div>
+              <dt>Telephone</dt>
+              <dd>
+                <a href="tel:+26825185053">+268 2518 5053</a><br>
+                <a href="tel:+26825184766">+268 2518 4766</a><br>
+                <a href="tel:+26825184699">+268 2518 4699</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Fax</dt>
+              <dd>+268 2518 5129</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:info@duvan.co.sz">info@duvan.co.sz</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+          <form class="enquiry-form" id="enquiry-form" novalidate>
+            <p class="form-intro">Send an enquiry. This opens a pre-filled message in your email client.</p>
+
+            <div class="field">
+              <label for="f-name">Full name</label>
+              <input type="text" id="f-name" name="name" autocomplete="name" required placeholder="Your name">
+            </div>
+
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input type="email" id="f-email" name="email" autocomplete="email" required placeholder="you@example.com">
+            </div>
+
+            <div class="field">
+              <label for="f-type">Project type</label>
+              <select id="f-type" name="type">
+                <option>Building construction</option>
+                <option>Civil engineering</option>
+                <option>Project management</option>
+                <option>Structural steel fabrication</option>
+                <option>Carpentry &amp; joinery</option>
+                <option>Design &amp; build</option>
+                <option>Housing development</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-message">Details</label>
+              <textarea id="f-message" name="message" rows="4" required placeholder="Scope, location and indicative timing."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Send enquiry</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER — hover-footer pattern.
+       TextHoverEffect and the radial background gradient are ported
+       to vanilla SVG/CSS/JS (see js/app.js §15). The demo's blue
+       (#3ca2fa) and rainbow reveal are replaced by Du-Van red.
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-panel">
+      <div class="footer-gradient" aria-hidden="true"></div>
+
+      <div class="footer-content">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <svg class="dv-logo dv-logo--dark footer-logo" viewBox="0 0 1000 640" role="img" aria-label="Du-Van Developers (Pty) Ltd"><use href="#dv-lockup"></use></svg>
+            <p class="footer-tagline">Building the Nation</p>
+            <p class="footer-legal-line">Du-Van Developers (Pty) Ltd &middot; Construction, property development &amp; civil engineering &middot; Matsapha, Kingdom of Eswatini.</p>
+          </div>
+
+          <nav class="footer-nav" aria-label="Company">
+            <h4>Company</h4>
+            <a href="#company">About Du-Van</a>
+            <a href="#services">Services</a>
+            <a href="#associated">Associated companies</a>
+          </nav>
+
+          <nav class="footer-nav" aria-label="Work">
+            <h4>Work</h4>
+            <a href="#projects">Project register</a>
+            <a href="#work">Documented work</a>
+            <a class="footer-link-pulse" href="#contact">Request a quote</a>
+          </nav>
+
+          <div class="footer-contact">
+            <h4>Contact</h4>
+            <ul class="contact-lines">
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+                </span>
+                <a href="mailto:info@duvan.co.sz">info@duvan.co.sz</a>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 4h5l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v5a15 15 0 0 1-16-16z"/></svg>
+                </span>
+                <a href="tel:+26825185053">+268 2518 5053</a>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                </span>
+                <span>P.O. Box 1414, Matsapha, M202<br>Kingdom of Eswatini</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="footer-rule">
+
+        <div class="footer-bottom">
+          <!-- Social destinations are configurable in one place: js/app.js SOCIAL_LINKS -->
+          <ul class="social-list" id="social-list"></ul>
+          <p class="footer-copy">&copy; <span id="year">2026</span> Du-Van Developers (Pty) Ltd. All rights reserved.</p>
+        </div>
+      </div>
+
+      <!-- Oversized hover wordmark — desktop only, as in the reference. -->
+      <div class="footer-hover-text">
+        <svg id="text-hover-effect" viewBox="0 0 300 100" width="100%" height="100%"
+             xmlns="http://www.w3.org/2000/svg" class="tha-svg" role="img" aria-label="Du-Van">
+          <defs>
+            <linearGradient id="thaGradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="0">
+              <stop offset="0%"   stop-color="#F0857C"/>
+              <stop offset="35%"  stop-color="#D8352A"/>
+              <stop offset="70%"  stop-color="#A8241B"/>
+              <stop offset="100%" stop-color="#F0857C"/>
+            </linearGradient>
+
+            <radialGradient id="thaRevealMask" gradientUnits="userSpaceOnUse" r="20%" cx="50%" cy="50%">
+              <stop offset="0%"   stop-color="white"/>
+              <stop offset="100%" stop-color="black"/>
+            </radialGradient>
+            <mask id="thaTextMask">
+              <rect x="0" y="0" width="100%" height="100%" fill="url(#thaRevealMask)"/>
+            </mask>
+          </defs>
+
+          <!-- 1. faint outline, brought up on hover -->
+          <text class="tha-base" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" stroke-width="0.3">Du-Van</text>
+          <!-- 2. brand-red stroke, drawn in once on load -->
+          <text class="tha-draw" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" stroke-width="0.3">Du-Van</text>
+          <!-- 3. gradient reveal, masked to the cursor -->
+          <text class="tha-reveal" x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
+                stroke="url(#thaGradient)" stroke-width="0.3" mask="url(#thaTextMask)">Du-Van</text>
+        </svg>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

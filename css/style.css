@@ -1,0 +1,862 @@
+/* ============================================================
+   DU-VAN DEVELOPERS (PTY) LTD
+   Built on Du-Van Digital Brand System v1.0 (2026).
+   Tokens below are transcribed verbatim from §15 of the guide.
+   ============================================================ */
+
+:root{
+  /* ---- Colour (§05 / §15) ---- */
+  --duvan-red:#D8352A;   /* accent, CTAs, logo ring          */
+  --ink:#16181B;         /* primary text, dark UI            */
+  --steel:#2C3238;       /* secondary dark surface           */
+  --concrete:#F2F0EC;    /* page background                  */
+  --surface:#FFFFFF;     /* cards and elevated panels        */
+  --cement:#E4E1DA;      /* borders, hairlines, dividers     */
+  --slate:#6B7178;       /* muted text, captions, labels     */
+  --success:#2E7D4F; --warning:#C77A0A;
+  --error:#C0271B;       --info:#2A6BB0;
+
+  /* ---- Type (§06 / §15) ---- */
+  --font-display:'Archivo', sans-serif;
+  --font-body:'IBM Plex Sans', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+
+  /* ---- Space — 4px base (§07 / §15) ---- */
+  --space-1:4px;   --space-2:8px;   --space-3:12px;  --space-4:16px;
+  --space-6:24px;  --space-8:32px;  --space-12:48px;
+  --space-16:64px; --space-20:80px; --space-24:96px; --space-32:128px;
+
+  /* ---- Radius / elevation (§15) ---- */
+  --radius-sm:4px; --radius-md:8px; --radius-lg:12px;
+  --shadow-sm:0 1px 2px rgba(22,24,27,.06);
+  --shadow-md:0 4px 16px rgba(22,24,27,.08);
+  --shadow-lg:0 12px 40px rgba(22,24,27,.10);
+  --border:1px solid var(--cement);
+
+  /* ---- Grid (§08 / §15) ---- */
+  --container:1200px; --gutter:24px;
+  --bp-sm:640px; --bp-md:1024px; --bp-lg:1280px;
+
+  /* ---- Motion (§13 / §15) ---- */
+  --ease:cubic-bezier(.2,.7,.3,1);
+  --dur-fast:150ms; --dur:200ms; --dur-slow:320ms;
+
+  /* Header row height: space-4 top + space-4 bottom + 44px logo mark. */
+  --header-h:76px;
+
+  /* ---- Derived: text on dark surfaces ---- */
+  --on-dark:#FFFFFF;
+  --on-dark-soft:rgba(255,255,255,.74);
+  --on-dark-muted:rgba(255,255,255,.62);
+
+  /* ---- Logo colouring hooks (§02) ---- */
+  --logo-ring:var(--duvan-red);
+  --logo-word:var(--ink);
+}
+
+/* ============================ RESET ============================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--concrete);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:17px; line-height:28px;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+img,svg{display:block; max-width:100%;}
+img{height:auto;}
+a{color:inherit; text-decoration:none;}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0;}
+ol,ul{list-style:none; padding:0;}
+button,input,select,textarea{font:inherit; color:inherit;}
+:focus-visible{outline:3px solid rgba(216,53,42,.35); outline-offset:2px; border-radius:var(--radius-sm);}
+
+/* ============================ TYPE SCALE (§06) ============================ */
+.section-heading,.band-heading{
+  font-family:var(--font-display); font-weight:700;
+  font-size:28px; line-height:34px; letter-spacing:-.01em;
+  margin:0 0 var(--space-4);
+}
+@media (min-width:1024px){
+  .section-heading,.band-heading{font-size:38px; line-height:44px;}
+}
+
+.section-label{
+  display:block;
+  font-family:var(--font-mono); font-weight:500;
+  font-size:11px; line-height:1; letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--duvan-red);
+  margin:0 0 var(--space-4);
+}
+
+.section-body{
+  font-size:18px; line-height:28px; margin:0 0 var(--space-4);
+}
+@media (min-width:1024px){ .section-body{font-size:19px; line-height:30px;} }
+
+.section-note{
+  font-size:12px; line-height:16px; color:var(--on-dark-muted);
+  font-family:var(--font-mono); letter-spacing:.02em; margin:0;
+}
+@media (min-width:1024px){ .section-note{font-size:13px; line-height:18px;} }
+
+/* ============================ BUTTONS (§09) ============================ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2);
+  min-height:48px; padding:0 var(--space-6);
+  border-radius:var(--radius-md);
+  font-family:var(--font-body); font-weight:600; font-size:15px; line-height:1;
+  border:1px solid transparent; cursor:pointer;
+  transition:background-color var(--dur-fast) var(--ease),
+             color var(--dur-fast) var(--ease),
+             border-color var(--dur-fast) var(--ease);
+}
+.btn-primary{background:var(--ink); color:var(--on-dark);}
+.btn-primary:hover{background:var(--duvan-red);}
+.btn-secondary{background:transparent; color:var(--ink); border-color:var(--ink);}
+.btn-secondary:hover{background:var(--ink); color:var(--on-dark);}
+.btn-text{
+  min-height:auto; padding:0; background:none; color:var(--duvan-red);
+  font-weight:600; font-size:15px;
+}
+.btn-text:hover{color:var(--ink);}
+.btn-block{width:100%;}
+.btn:disabled{opacity:.4; pointer-events:none;}
+
+/* On the dark canvas, the outline button inverts. */
+.section-content .btn-secondary{color:var(--on-dark); border-color:rgba(255,255,255,.5);}
+.section-content .btn-secondary:hover{background:var(--on-dark); color:var(--ink); border-color:var(--on-dark);}
+.section-content .btn-text:hover{color:var(--on-dark);}
+
+/* ============================ LOGO ============================ */
+.dv-logo{width:100%; height:auto;}
+.dv-logo--dark{--logo-word:var(--on-dark);}
+
+/* ============================ LOADER ============================ */
+#loader{
+  position:fixed; inset:0; z-index:200;
+  background:var(--ink); color:var(--on-dark);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:var(--space-8); padding:var(--gutter);
+  transition:opacity 480ms var(--ease), visibility 480ms var(--ease);
+}
+#loader.is-done{opacity:0; visibility:hidden;}
+.loader-brand{display:flex; flex-direction:column; align-items:center; gap:var(--space-4);}
+.loader-brand .dv-logo{width:180px;}
+.loader-tag{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--on-dark-muted);
+}
+.loader-track{width:min(320px,70vw); height:2px; background:rgba(255,255,255,.14); overflow:hidden;}
+#loader-bar{width:0%; height:100%; background:var(--duvan-red); transition:width 200ms linear;}
+.loader-meta{
+  display:flex; gap:var(--space-6); justify-content:space-between;
+  width:min(320px,70vw);
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.08em;
+  color:var(--on-dark-muted); text-transform:uppercase;
+}
+
+/* ============================ HEADER (§14) ============================ */
+.site-header{
+  position:fixed; top:0; left:0; right:0; z-index:90;
+  display:flex; align-items:center; justify-content:space-between; gap:var(--space-6);
+  padding:var(--space-4) var(--gutter);
+  transition:border-color var(--dur) var(--ease);
+  border-bottom:1px solid transparent;
+}
+/* The header's background and blur live on a pseudo-element, NOT on the
+   header itself. `backdrop-filter` makes an element a containing block for
+   position:fixed descendants — with it on .site-header, the mobile menu
+   panel's inset:0 resolved against the 77px header strip instead of the
+   viewport, which is what let page content show through behind the menu.
+   Keeping the filter off the ancestor keeps the panel viewport-sized. */
+.site-header::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:transparent;
+  transition:background-color var(--dur) var(--ease);
+}
+.site-header.is-stuck::before{background:rgba(22,24,27,.86); backdrop-filter:blur(8px);}
+.site-header.is-light::before{background:var(--concrete);}
+.site-header.is-light{border-bottom-color:var(--cement);}
+
+/* Both sit above the mobile menu panel so the mark stays visible
+   and the close control stays reachable. */
+.header-logo{display:block; position:relative; z-index:85; --logo-word:var(--on-dark);}
+.site-header.is-light .header-logo{--logo-word:var(--ink);}
+.header-logo__full{width:132px;}
+.header-logo__mono{width:0; display:none;}
+
+.site-nav{display:flex; align-items:center; gap:var(--space-8);}
+.site-nav a{
+  font-size:14px; font-weight:500; color:var(--on-dark-soft);
+  transition:color var(--dur-fast) var(--ease);
+}
+.site-nav a:hover{color:var(--duvan-red);}
+.site-header.is-light .site-nav a{color:var(--slate);}
+.site-header.is-light .site-nav a:hover{color:var(--duvan-red);}
+.site-nav a.nav-cta{
+  min-height:40px; padding:0 var(--space-4); font-size:14px; font-weight:600;
+  background:var(--surface); color:var(--ink);
+}
+.site-nav a.nav-cta:hover{background:var(--duvan-red); color:var(--on-dark);}
+.site-header.is-light .site-nav a.nav-cta{background:var(--ink); color:var(--on-dark);}
+.site-header.is-light .site-nav a.nav-cta:hover{background:var(--duvan-red); color:var(--on-dark);}
+
+.nav-toggle{
+  display:none; width:44px; height:44px; background:none; border:0; cursor:pointer;
+  flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:0;
+  position:relative; z-index:85;
+}
+.nav-toggle span{display:block; width:22px; height:2px; background:var(--on-dark); transition:transform var(--dur) var(--ease), opacity var(--dur) var(--ease);}
+.site-header.is-light .nav-toggle span{background:var(--ink);}
+.nav-toggle[aria-expanded="true"] span{background:var(--on-dark);}
+.nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg);}
+
+/* ============================ HERO ============================ */
+.hero-standalone{
+  position:relative; z-index:10;
+  min-height:100svh;
+  background:var(--ink); color:var(--on-dark);
+  display:flex; flex-direction:column; justify-content:flex-end;
+  padding:calc(var(--space-24) + 40px) var(--gutter) var(--space-16);
+  overflow:hidden;
+}
+.hero-standalone::after{
+  /* faint structural rule, echoing the guide's ruled layouts */
+  content:""; position:absolute; left:var(--gutter); right:var(--gutter); bottom:var(--space-12);
+  height:1px; background:rgba(255,255,255,.10);
+  z-index:2;
+}
+
+/* ---- Hero background image layer (behind all content) ---- */
+.hero-bg{position:absolute; inset:0; z-index:0; background:var(--ink);}
+.hero-bg img{
+  width:100%; height:100%;
+  object-fit:cover; object-position:center;
+}
+.hero-bg__scrim{
+  position:absolute; inset:0; pointer-events:none;
+  /* Ink scrim, weighted top and bottom so the red eyebrow, the white
+     display heading and the grey tagline all clear WCAG AA. */
+  background:
+    linear-gradient(180deg,
+      rgba(22,24,27,.72) 0%,
+      rgba(22,24,27,.38) 32%,
+      rgba(22,24,27,.55) 62%,
+      rgba(22,24,27,.90) 100%),
+    linear-gradient(90deg,
+      rgba(22,24,27,.68) 0%,
+      rgba(22,24,27,.24) 55%,
+      rgba(22,24,27,.10) 100%);
+}
+@media (max-width:767px){
+  /* Copy occupies the full width on small screens, so lift the veil evenly. */
+  .hero-bg__scrim{
+    background:linear-gradient(180deg,
+      rgba(22,24,27,.88) 0%,
+      rgba(22,24,27,.74) 40%,
+      rgba(22,24,27,.82) 70%,
+      rgba(22,24,27,.95) 100%);
+  }
+}
+
+.hero-inner{position:relative; z-index:2; width:100%; max-width:var(--container); margin:0 auto;}
+.hero-label{color:var(--duvan-red);}
+.hero-heading{
+  font-family:var(--font-display); font-weight:800;
+  font-size:clamp(44px, 9.4vw, 120px);
+  line-height:.94; letter-spacing:-.02em;
+  margin:0 0 var(--space-6);
+  text-wrap:balance;
+}
+/* Each line is an overflow mask for the slide-up reveal. Archivo's
+   descender falls 0.063em below the line box at line-height .94, so
+   overflow:hidden was clipping the tail of "g". Extend the mask
+   downward, then pull the same amount back out via negative margin —
+   outer height stays 0.94em per line, so leading and the gap to the
+   tagline are unchanged, and the reveal still starts fully hidden. */
+.hero-word{
+  display:block;
+  overflow:hidden;
+  padding-bottom:.12em;
+  margin-bottom:-.12em;
+}
+.hero-word > span{display:block;}
+.hero-tagline{
+  font-size:18px; line-height:28px; color:var(--on-dark-soft);
+  max-width:46ch;
+}
+@media (min-width:1024px){ .hero-tagline{font-size:19px; line-height:30px;} }
+
+.scroll-indicator{
+  position:absolute; z-index:2; right:var(--gutter); bottom:var(--space-12);
+  display:flex; align-items:center; gap:var(--space-2);
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--on-dark-muted);
+}
+.scroll-indicator svg{width:16px; height:16px; animation:dv-nudge 2.4s var(--ease) infinite;}
+@keyframes dv-nudge{0%,100%{transform:translateY(0); opacity:.5;} 50%{transform:translateY(5px); opacity:1;}}
+
+/* ============================ CANVAS ============================ */
+.canvas-wrap{
+  position:fixed; inset:0; z-index:1;
+  background:var(--ink);          /* ink backs the circle-wipe, never the page */
+  will-change:opacity;
+}
+.canvas-clip{
+  position:absolute; inset:0;
+  clip-path:circle(0% at 50% 50%);
+  will-change:clip-path;
+}
+#canvas{width:100%; height:100%; display:block;}
+.canvas-scrim{
+  position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(22,24,27,.62) 0%,
+    rgba(22,24,27,.20) 30%,
+    rgba(22,24,27,.28) 62%,
+    rgba(22,24,27,.78) 100%);
+}
+#dark-overlay{
+  position:fixed; inset:0; z-index:2;
+  background:var(--ink); opacity:0; pointer-events:none;
+}
+
+/* ============================ MARQUEE ============================ */
+.marquee-wrap{
+  position:fixed; left:0; right:0; top:38%; z-index:3;
+  pointer-events:none; opacity:0;
+  transform:translateY(-50%);
+  will-change:opacity;
+}
+.marquee-wrap--low{top:64%;}
+.marquee-text{
+  display:inline-block; white-space:nowrap;
+  font-family:var(--font-display); font-weight:800;
+  font-size:12vw; line-height:1; letter-spacing:-.02em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.09);
+  will-change:transform;
+}
+
+/* ============================ SCROLL SECTIONS ============================ */
+/* The runway. It has no content — it only supplies scroll distance. */
+#scroll-container{position:relative; height:900vh;}
+
+/* The stage. Fixed to the viewport; copy holds still while the
+   frame sequence advances behind it. */
+#scroll-stage{
+  position:fixed; inset:0; z-index:4;
+  pointer-events:none;
+  will-change:opacity;
+}
+.scroll-section{
+  position:absolute; left:0; right:0; top:50%;
+  width:100%;
+  color:var(--on-dark);
+  opacity:0; visibility:hidden; pointer-events:none;
+  transform:translateY(-50%);
+  will-change:opacity;
+  transition:opacity var(--dur-slow) var(--ease);
+}
+.scroll-section.is-active{opacity:1; visibility:visible; pointer-events:auto;}
+.align-left{padding-left:6vw; padding-right:52vw;}
+.align-right{padding-left:52vw; padding-right:6vw;}
+.align-left .section-inner,
+.align-right .section-inner{max-width:min(42vw,600px);}
+
+/* Tablet: the side zones would squeeze the copy, so widen them. */
+@media (min-width:768px) and (max-width:1023px){
+  .align-left{padding-left:5vw; padding-right:33vw;}
+  .align-right{padding-left:33vw; padding-right:5vw;}
+  .align-left .section-inner,
+  .align-right .section-inner{max-width:62vw;}
+}
+.section-content .section-body{color:var(--on-dark-soft);}
+.section-content .section-heading{color:var(--on-dark); text-wrap:balance;}
+
+/* Ruled service rows (§10 — "ruled structure, not heavy cards") */
+.rule-list{margin:var(--space-2) 0 0;}
+.rule-list li{
+  display:flex; gap:var(--space-6);
+  padding:var(--space-4) 0;
+  border-top:1px solid rgba(255,255,255,.18);
+}
+.rule-list li:last-child{border-bottom:1px solid rgba(255,255,255,.18);}
+.rule-num{
+  flex:none; width:24px;
+  font-family:var(--font-mono); font-size:12px; line-height:22px;
+  color:var(--on-dark-muted);
+}
+.rule-body{display:block;}
+.rule-body strong{
+  display:block;
+  font-family:var(--font-display); font-weight:600;
+  font-size:17px; line-height:24px; color:var(--on-dark);
+  margin-bottom:var(--space-1);
+}
+@media (min-width:1024px){ .rule-body strong{font-size:19px; line-height:26px;} }
+.rule-body em{
+  display:block; font-style:normal;
+  font-size:14px; line-height:22px; color:var(--on-dark-soft);
+}
+
+.cta-row{display:flex; flex-wrap:wrap; gap:var(--space-3); margin-top:var(--space-6);}
+
+/* ---- Stats (§10) ---- */
+.section-stats{
+  padding:0 var(--gutter);
+  text-align:left;
+}
+.section-stats .stats-head{max-width:var(--container); margin:0 auto var(--space-12);}
+.section-stats .section-label{color:var(--on-dark-muted);}
+.section-stats .section-heading{color:var(--on-dark);}
+.stats-grid{
+  max-width:var(--container); margin:0 auto;
+  display:grid; grid-template-columns:repeat(2,1fr); gap:var(--space-12) var(--space-8);
+}
+@media (min-width:1024px){ .stats-grid{grid-template-columns:repeat(3,1fr);} }
+.stat{display:flex; flex-wrap:wrap; align-items:baseline; gap:0;}
+.stat-number,.stat-prefix,.stat-suffix{
+  font-family:var(--font-display); font-weight:800;
+  font-size:clamp(46px,7vw,72px); line-height:1; letter-spacing:-.02em;
+  color:var(--on-dark);
+}
+.stat:first-child .stat-number{color:var(--duvan-red);}
+.stat-prefix,.stat-suffix{font-size:clamp(28px,4vw,44px);}
+.stat-label{
+  flex-basis:100%;
+  margin-top:var(--space-3);
+  font-family:var(--font-body); font-weight:600;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--on-dark-muted);
+}
+.stats-note{
+  max-width:var(--container); margin:var(--space-12) auto 0;
+  padding-right:34%;
+  font-family:var(--font-mono); font-size:12px; line-height:20px;
+  color:var(--on-dark-muted);
+}
+@media (max-width:767px){ .stats-note{padding-right:0;} }
+
+/* ============================ TAIL ============================ */
+.page-tail{position:relative; z-index:20; background:var(--concrete);}
+.container{max-width:var(--container); margin:0 auto; padding:0 var(--gutter);}
+.band{padding:var(--space-24) 0;}
+@media (min-width:1024px){ .band{padding:var(--space-32) 0;} }
+.band--concrete{background:var(--concrete); color:var(--ink);}
+.band--surface{background:var(--surface); color:var(--ink);}
+.band--ink{background:var(--ink); color:var(--on-dark);}
+.band--ink .section-label{color:var(--duvan-red);}
+.band--ink .band-heading{color:var(--on-dark);}
+
+.band-head{max-width:66ch; margin-bottom:var(--space-16);}
+.band-lede{font-size:18px; line-height:28px; color:var(--slate); margin-top:var(--space-4);}
+.band--ink .band-lede{color:var(--on-dark-soft);}
+
+/* Reveal — §13: content fades up 12px on scroll into view, once. */
+.reveal{opacity:0; transform:translateY(12px);}
+.reveal.is-in{
+  opacity:1; transform:none;
+  transition:opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+}
+
+/* ---- Project register ---- */
+/* Single column now that only the completed register remains — the list
+   takes the full container width rather than leaving a dead half. */
+.register{display:block;}
+.register-col{width:100%;}
+.register-title{
+  font-family:var(--font-display); font-weight:600;
+  font-size:22px; line-height:28px;
+  display:flex; align-items:baseline; gap:var(--space-3);
+  padding-bottom:var(--space-4); border-bottom:2px solid var(--ink);
+}
+@media (min-width:1024px){ .register-title{font-size:26px; line-height:32px;} }
+.register-count{
+  font-family:var(--font-mono); font-size:12px; font-weight:500;
+  color:var(--duvan-red); letter-spacing:.08em;
+}
+.project-list li{
+  display:flex; align-items:baseline; gap:var(--space-4);
+  padding:var(--space-4) 0;
+  border-bottom:var(--border);
+  transition:background-color var(--dur-fast) var(--ease), padding-left var(--dur-fast) var(--ease);
+}
+.project-list li:hover{background:var(--surface); padding-left:var(--space-3);}
+.pl-num{
+  flex:none; width:24px;
+  font-family:var(--font-mono); font-size:12px; color:var(--slate);
+}
+.pl-name{font-family:var(--font-display); font-weight:600; font-size:17px; line-height:24px;}
+@media (min-width:1024px){ .pl-name{font-size:19px;} }
+
+/* ---- Documented work ---- */
+.work-feature{
+  max-width:var(--container); margin:0 auto var(--space-6);
+  padding:0 var(--gutter);
+  display:grid; gap:var(--space-6);
+}
+@media (min-width:768px){ .work-feature{grid-template-columns:1fr 1fr;} }
+.work-feature__item{margin:0; border-radius:var(--radius-lg); overflow:hidden; background:var(--cement);}
+.work-feature__item img{width:100%; aspect-ratio:16/10; object-fit:cover;}
+
+.work-grid{
+  max-width:var(--container); margin:0 auto; padding:0 var(--gutter);
+  display:grid; gap:var(--space-4); grid-template-columns:1fr;
+}
+@media (min-width:640px){ .work-grid{grid-template-columns:repeat(2,1fr);} }
+@media (min-width:1024px){ .work-grid{grid-template-columns:repeat(3,1fr);} }
+.work-grid figure{margin:0; border-radius:var(--radius-md); overflow:hidden; background:var(--cement);}
+.work-grid img{
+  width:100%; aspect-ratio:16/6; object-fit:cover;
+  transition:transform var(--dur-slow) var(--ease), filter var(--dur-slow) var(--ease);
+  filter:saturate(.92);
+}
+.work-grid figure:hover img{transform:scale(1.03); filter:saturate(1);}
+
+/* ---- Associated companies ---- */
+.assoc-grid{display:grid; gap:var(--space-6); grid-template-columns:1fr;}
+@media (min-width:640px){ .assoc-grid{grid-template-columns:repeat(2,1fr);} }
+@media (min-width:1024px){ .assoc-grid{grid-template-columns:repeat(4,1fr);} }
+.card{
+  background:var(--surface); border:var(--border); border-radius:var(--radius-lg);
+  padding:var(--space-8); box-shadow:var(--shadow-sm);
+  transition:box-shadow var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.card:hover{box-shadow:var(--shadow-md); border-color:#d6d2c8;}
+.card-icon{
+  display:flex; align-items:center; justify-content:center;
+  width:40px; height:40px; margin-bottom:var(--space-6);
+  border-radius:var(--radius-md); background:var(--concrete);
+  color:var(--duvan-red);
+}
+.card-icon svg{width:20px; height:20px;}
+.card h3{
+  font-family:var(--font-display); font-weight:600;
+  font-size:22px; line-height:28px; margin-bottom:var(--space-2);
+}
+.card p{font-size:15px; line-height:24px; color:var(--slate);}
+
+/* ---- Contact ---- */
+.contact-layout{display:grid; gap:var(--space-16);}
+@media (min-width:1024px){ .contact-layout{grid-template-columns:1fr 1fr; gap:var(--space-24);} }
+.detail-list{display:grid; gap:var(--space-8); margin-top:var(--space-8);}
+@media (min-width:640px){ .detail-list{grid-template-columns:repeat(2,1fr);} }
+.detail-list dt{
+  font-family:var(--font-body); font-weight:600;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--on-dark-muted); margin-bottom:var(--space-2);
+}
+.detail-list dd{margin:0; font-size:16px; line-height:26px; color:var(--on-dark);}
+.detail-list a{transition:color var(--dur-fast) var(--ease);}
+.detail-list a:hover{color:var(--duvan-red);}
+
+.enquiry-form{
+  background:var(--surface); color:var(--ink);
+  border-radius:var(--radius-lg); padding:var(--space-8);
+  box-shadow:var(--shadow-lg);
+}
+.form-intro{font-size:14px; line-height:22px; color:var(--slate); margin-bottom:var(--space-6);}
+.field{margin-bottom:var(--space-6);}
+.field label{
+  display:block;
+  font-family:var(--font-body); font-weight:600;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--slate); margin-bottom:var(--space-2);
+}
+.field input,.field select,.field textarea{
+  width:100%; min-height:48px; padding:var(--space-3) var(--space-4);
+  background:var(--surface); border:var(--border); border-radius:var(--radius-md);
+  font-size:16px; line-height:24px;
+  transition:border-color var(--dur-fast) var(--ease);
+}
+.field textarea{min-height:auto; resize:vertical;}
+.field input::placeholder,.field textarea::placeholder{color:#a8a49b;}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:#d1cdc3;}
+.form-status{margin-top:var(--space-4); font-size:14px; line-height:22px; min-height:22px;}
+.form-status.is-ok{color:var(--success);}
+.form-status.is-err{color:var(--error);}
+
+/* ============================================================
+   FOOTER — hover-footer pattern
+   Full-bleed ink panel, radial brand gradient, oversized hover
+   wordmark. Ported from the React/Tailwind reference to vanilla.
+   The dark surface runs edge to edge; only the CONTENT is held to
+   the same 1200px container the bands above use.
+   ============================================================ */
+.site-footer{
+  background:var(--ink);          /* covers the seam — no cream strip */
+  padding:0;
+}
+.footer-panel{
+  position:relative; overflow:hidden;
+  width:100%; margin:0;
+  border-radius:0;                /* full-bleed: no rounded corners */
+  background:var(--ink);
+  color:var(--on-dark);
+  isolation:isolate;
+}
+/* FooterBackgroundGradient — brand red replaces the reference blue.
+   Spans the full bleed so the wash reaches the viewport edges. */
+.footer-gradient{
+  position:absolute; inset:0; z-index:0;
+  background:radial-gradient(125% 125% at 50% 10%,
+    rgba(15,15,17,.40) 50%,
+    rgba(216,53,42,.22) 100%);
+}
+.footer-content{
+  position:relative; z-index:2;
+  max-width:var(--container); margin:0 auto;
+  padding:var(--space-16) var(--gutter);
+}
+@media (min-width:1024px){
+  .footer-content{padding:var(--space-24) var(--gutter) var(--space-12);}
+}
+
+.footer-top{
+  display:grid; gap:var(--space-16);
+  padding-bottom:var(--space-12);
+}
+@media (min-width:640px){ .footer-top{grid-template-columns:repeat(2,1fr); gap:var(--space-12);} }
+@media (min-width:1024px){ .footer-top{grid-template-columns:1.6fr 1fr 1fr 1.2fr; gap:var(--space-12);} }
+
+.footer-rule{border:0; border-top:1px solid rgba(255,255,255,.14); margin:0;}
+
+.footer-logo{width:150px; --logo-word:var(--on-dark);}
+.footer-tagline{
+  margin-top:var(--space-4);
+  font-family:var(--font-display); font-weight:600; font-size:19px; line-height:26px;
+}
+.footer-legal-line{
+  margin-top:var(--space-3); max-width:46ch;
+  font-size:14px; line-height:22px; color:var(--on-dark-muted);
+}
+
+.footer-nav,.footer-contact{display:flex; flex-direction:column; gap:var(--space-3);}
+.site-footer h4{
+  font-family:var(--font-body); font-weight:600;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--on-dark-muted); margin-bottom:var(--space-2);
+}
+.footer-nav a,.footer-contact a{
+  font-size:15px; line-height:24px; color:var(--on-dark-soft);
+  transition:color var(--dur-fast) var(--ease);
+  width:fit-content;
+}
+.footer-nav a:hover,.footer-contact a:hover{color:var(--duvan-red);}
+
+/* Pulse marker on the primary footer action (reference behaviour). */
+.footer-link-pulse{position:relative; padding-right:var(--space-4);}
+.footer-link-pulse::after{
+  content:""; position:absolute; top:8px; right:0;
+  width:6px; height:6px; border-radius:50%;
+  background:var(--duvan-red);
+  animation:dv-pulse 2s var(--ease) infinite;
+}
+@keyframes dv-pulse{0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.35; transform:scale(.8);}}
+
+.contact-lines{display:flex; flex-direction:column; gap:var(--space-4);}
+.contact-lines li{
+  display:flex; align-items:flex-start; gap:var(--space-3);
+  font-size:15px; line-height:24px; color:var(--on-dark-soft);
+}
+.contact-icon{flex:none; width:18px; height:18px; margin-top:3px; color:var(--duvan-red);}
+.contact-icon svg{width:100%; height:100%;}
+
+/* ---- Social links — responsive across mobile / tablet / desktop ---- */
+.social-list{display:flex; flex-wrap:wrap; gap:var(--space-3);}
+.social-link{
+  display:inline-flex; align-items:center; gap:var(--space-3);
+  min-height:44px; padding:0 var(--space-4) 0 var(--space-3);
+  border:1px solid rgba(255,255,255,.20); border-radius:var(--radius-md);
+  color:var(--on-dark-soft);
+  transition:background-color var(--dur-fast) var(--ease),
+             border-color var(--dur-fast) var(--ease),
+             color var(--dur-fast) var(--ease);
+}
+.social-link:hover{background:var(--duvan-red); border-color:var(--duvan-red); color:var(--on-dark);}
+.social-link[aria-disabled="true"]{opacity:.45; cursor:not-allowed;}
+.social-link[aria-disabled="true"]:hover{background:transparent; border-color:rgba(255,255,255,.20); color:var(--on-dark-soft);}
+.social-icon{display:inline-flex; width:20px; height:20px; flex:none;}
+.social-icon svg{width:100%; height:100%;}
+.social-label{font-size:14px; font-weight:500; line-height:1;}
+
+/* Mobile: chips stay on one wrapping row, icon-only to save width.
+   The accessible name still comes from the link's aria-label. */
+@media (max-width:479px){
+  .social-link{padding:0; width:44px; justify-content:center;}
+  .social-label{
+    position:absolute; width:1px; height:1px;
+    overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+  }
+}
+
+.footer-bottom{
+  display:flex; flex-direction:column; gap:var(--space-6);
+  padding-top:var(--space-8);
+}
+@media (min-width:768px){
+  .footer-bottom{flex-direction:row; align-items:center; justify-content:space-between; gap:var(--space-4);}
+}
+.footer-copy{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.06em;
+  color:var(--on-dark-muted); text-transform:uppercase;
+}
+
+/* ---- TextHoverEffect — oversized wordmark, desktop only ---- */
+.footer-hover-text{display:none;}
+@media (min-width:1024px){
+  .footer-hover-text{
+    display:block; position:relative; z-index:1;
+    /* Held to the same container as .footer-content so the wordmark
+       lines up with the columns above it, not the raw screen edge. */
+    max-width:var(--container);
+    padding:0 var(--gutter);
+    height:18rem;
+    margin:-3rem auto -3.25rem;
+    pointer-events:auto;
+  }
+}
+.tha-svg{
+  display:block; width:100%; height:100%;
+  user-select:none; text-transform:uppercase; cursor:pointer;
+  /* The glyphs are stroke-only with a transparent fill, so the default
+     `visiblePainted` hit-testing would let the pointer fall through
+     between letterforms. Capture across the whole box instead. */
+  pointer-events:all;
+}
+.tha-svg text{
+  font-family:var(--font-display), sans-serif;
+  font-weight:800; font-size:72px;
+  fill:transparent;
+}
+.tha-base{
+  stroke:rgba(255,255,255,.18);
+  opacity:0;
+  transition:opacity var(--dur-slow) var(--ease);
+}
+.tha-svg.is-hovered .tha-base{opacity:.7;}
+.tha-draw{
+  stroke:rgba(216,53,42,.60);
+  stroke-dasharray:1000; stroke-dashoffset:1000;
+}
+.tha-svg.is-drawn .tha-draw{
+  transition:stroke-dashoffset 4s ease-in-out;
+  stroke-dashoffset:0;
+}
+.tha-reveal{opacity:0; transition:opacity var(--dur) var(--ease);}
+.tha-svg.is-hovered .tha-reveal{opacity:1;}
+
+@media (prefers-reduced-motion:reduce){
+  .tha-draw{stroke-dashoffset:0;}
+  .footer-link-pulse::after{animation:none;}
+}
+
+/* ============================================================
+   RESPONSIVE — mobile-up (§14)
+   ============================================================ */
+@media (max-width:1023px){
+  .header-logo__full{width:0; display:none;}
+  .header-logo__mono{width:44px; display:block;}
+
+  .nav-toggle{display:flex;}
+
+  /* ---- Mobile / tablet menu panel ----
+     Covers the whole viewport with a solid ink fill. 100dvh so it still
+     covers when a mobile browser's address bar grows or shrinks. */
+  .site-nav{
+    position:fixed;
+    top:0; left:0; right:0; bottom:0;
+    width:100%; height:100vh; height:100dvh;
+    min-height:100vh; min-height:100dvh;
+    z-index:100;                       /* above hero, sections and header bg */
+    flex-direction:column; align-items:stretch; justify-content:flex-start;
+    gap:0;
+    /* Clear the header row so links can never reach the logo. */
+    padding:calc(var(--header-h) + var(--space-12)) var(--gutter) var(--space-16);
+    background:var(--ink);             /* fully opaque — never a tinted black */
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity var(--dur) var(--ease), visibility var(--dur) var(--ease);
+  }
+  .site-nav.is-open{opacity:1; visibility:visible; pointer-events:auto;}
+
+  /* Logo and close button ride above the panel so they stay visible
+     and reachable, and the links start below them. */
+  .header-logo,
+  .nav-toggle{z-index:110;}
+
+  /* Over the open ink panel the mark and the bars always read light. */
+  .site-header.nav-open::before{background:transparent; backdrop-filter:none;}
+  .site-header.nav-open{border-bottom-color:transparent;}
+  .site-header.nav-open .header-logo,
+  .site-header.nav-open.is-light .header-logo{--logo-word:var(--on-dark);}
+  .site-header.nav-open .nav-toggle span,
+  .site-header.nav-open.is-light .nav-toggle span{background:var(--on-dark);}
+
+  .site-nav a{
+    display:block;
+    font-family:var(--font-display); font-weight:700;
+    font-size:30px; line-height:1.25; color:var(--on-dark);
+    padding:var(--space-4) 0;
+    border-bottom:1px solid rgba(255,255,255,.10);
+  }
+  .site-header.is-light .site-nav a{color:var(--on-dark);}
+  .site-nav a:active{color:var(--duvan-red);}
+
+  .site-nav a.nav-cta{
+    display:flex; justify-content:center;
+    font-family:var(--font-body); font-size:15px; font-weight:600;
+    min-height:52px; margin-top:var(--space-8); padding:0 var(--space-6);
+    border-bottom:0; border-radius:var(--radius-md);
+    background:var(--duvan-red); color:var(--on-dark);
+  }
+  .site-header.is-light .site-nav a.nav-cta{background:var(--duvan-red); color:var(--on-dark);}
+}
+
+/* Scroll lock while the menu is open — applied to html and body so the
+   page underneath can neither scroll nor peek. */
+html.nav-locked, body.nav-locked{overflow:hidden;}
+
+/* Below 768px: the product occupies the full frame, so side zones collapse
+   to a single readable column sitting on an ink backdrop. */
+@media (max-width:767px){
+  #scroll-container{height:620vh;}
+  .align-left,.align-right{padding-left:var(--gutter); padding-right:var(--gutter);}
+  .align-left .section-inner,.align-right .section-inner{
+    max-width:100%;
+    background:rgba(22,24,27,.80);
+    border-radius:var(--radius-lg);
+    padding:var(--space-8) var(--space-6);
+  }
+  .marquee-text{font-size:20vw;}
+  .marquee-wrap{top:30%;}
+  .marquee-wrap--low{top:70%;}
+  .stats-grid{gap:var(--space-8) var(--space-6);}
+  .hero-standalone{padding-bottom:var(--space-24);}
+  .scroll-indicator{left:var(--gutter); right:auto; bottom:var(--space-8);}
+}
+
+/* ============================ MOTION PREFERENCES ============================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+  .reveal{opacity:1; transform:none;}
+  .scroll-indicator svg{animation:none;}
+}
+
+/* ============================ PRINT ============================ */
+@media print{
+  .site-header,#loader,.canvas-wrap,#dark-overlay,.marquee-wrap,#scroll-container{display:none !important;}
+  body{background:#fff; color:#000;}
+  .page-tail{background:#fff;}
+}
